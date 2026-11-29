@@ -35,31 +35,33 @@
     }
     .titik {
       position: absolute;
-      width: 14px;
-      height: 14px;
-      background: #0000ff;
+      width: 16px;
+      height: 16px;
+      background: #ff0000;
       border: 3px solid white;
       border-radius: 50%;
       cursor: pointer;
       transform: translate(-50%, -50%);
-      box-shadow: 0 0 5px rgba(0,0,0,0.4);
+      box-shadow: 0 0 8px rgba(0,0,0,0.4);
       transition: 0.2s;
+      z-index: 10;
     }
     .titik:hover {
-      transform: translate(-50%, -50%) scale(1.3);
-      background: #ff0000;
+      transform: translate(-50%, -50%) scale(1.4);
+      background: #ff6666;
     }
     .nama-kota {
       position: absolute;
-      background: rgba(0,0,0,0.8);
+      background: rgba(0,0,0,0.85);
       color: white;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 6px;
       font-size: 13px;
       white-space: nowrap;
       pointer-events: none;
       display: none;
       transform: translate(-50%, -140%);
+      z-index: 20;
     }
     .info {
       margin-top: 20px;
@@ -74,64 +76,49 @@
   <h1>🇮🇩 PETA INDONESIA</h1>
 
   <div class="peta-box">
-    <svg viewBox="0 0 900 500" class="peta-gambar">
-      <!-- Siluet Peta Indonesia Sederhana -->
-      <path fill="#b71c1c" d="M60,120 L80,100 L110,95 L140,110 L160,130 L155,150 L130,165 L100,160 L70,140 Z"/>
-      <path fill="#b71c1c" d="M170,160 L190,150 L220,155 L235,170 L225,190 L195,195 L175,180 Z"/>
-      <path fill="#b71c1c" d="M250,175 L280,170 L310,180 L300,210 L270,215 L245,195 Z"/>
-      <path fill="#b71c1c" d="M330,165 L370,160 L400,175 L390,205 L350,210 L325,190 Z"/>
-      <path fill="#b71c1c" d="M410,180 L440,175 L470,190 L460,220 L430,225 L405,205 Z"/>
-      <path fill="#b71c1c" d="M480,200 L510,195 L540,210 L530,240 L500,245 L475,225 Z"/>
-      <path fill="#b71c1c" d="M550,215 L580,210 L610,225 L600,255 L570,260 L545,240 Z"/>
-      <path fill="#b71c1c" d="M620,200 L650,195 L680,210 L670,240 L640,245 L615,225 Z"/>
-      <path fill="#b71c1c" d="M690,180 L730,175 L760,195 L750,230 L710,235 L685,210 Z"/>
-      <path fill="#b71c1c" d="M770,200 L810,195 L840,215 L830,250 L790,255 L765,230 Z"/>
-      <path fill="#b71c1c" d="M340,240 L380,235 L410,255 L400,290 L360,295 L335,270 Z"/>
-      <path fill="#b71c1c" d="M420,260 L460,255 L490,275 L480,310 L440,315 L415,290 Z"/>
-      <path fill="#b71c1c" d="M500,280 L540,275 L570,295 L560,330 L520,335 L495,310 Z"/>
-      <path fill="#b71c1c" d="M580,300 L620,295 L650,315 L640,350 L600,355 L575,330 Z"/>
-      <path fill="#b71c1c" d="M660,280 L700,275 L730,295 L720,330 L680,335 L655,310 Z"/>
-      <path fill="#b71c1c" d="M430,340 L470,335 L500,355 L490,390 L450,395 L425,370 Z"/>
-      <path fill="#b71c1c" d="M510,360 L550,355 L580,375 L570,410 L530,415 L505,390 Z"/>
-      <path fill="#b71c1c" d="M590,380 L630,375 L660,395 L650,430 L610,435 L585,410 Z"/>
-      <path fill="#b71c1c" d="M670,360 L710,355 L740,375 L730,410 L690,415 L665,390 Z"/>
-    </svg>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Indonesia_map_red.svg/1200px-Indonesia_map_red.svg.png" alt="Peta Indonesia" class="peta-gambar">
 
-    <!-- Titik Kota -->
-    <div class="titik" style="top: 22%; left: 10%;">
+    <!-- Titik Kota — posisi disesuaikan dengan peta -->
+    <div class="titik" style="top: 20%; left: 9%;">
       <div class="nama-kota">Banda Aceh • Aceh</div>
     </div>
-    <div class="titik" style="top: 26%; left: 14%;">
+    <div class="titik" style="top: 24%; left: 13%;">
       <div class="nama-kota">Medan • Sumatera Utara</div>
     </div>
-    <div class="titik" style="top: 32%; left: 16%;">
+    <div class="titik" style="top: 31%; left: 12%;">
       <div class="nama-kota">Padang • Sumatera Barat</div>
     </div>
-    <div class="titik" style="top: 42%; left: 24%;">
+    <div class="titik" style="top: 48%; left: 18%;">
       <div class="nama-kota">Jakarta • DKI Jakarta</div>
     </div>
-    <div class="titik" style="top: 44%; left: 26%;">
+    <div class="titik" style="top: 50%; left: 20%;">
       <div class="nama-kota">Bandung • Jawa Barat</div>
     </div>
-    <div class="titik" style="top: 48%; left: 29%;">
+    <div class="titik" style="top: 55%; left: 22%;">
       <div class="nama-kota">Semarang • Jawa Tengah</div>
     </div>
-    <div class="titik" style="top: 52%; left: 31%;">
+    <div class="titik" style="top: 60%; left: 24%;">
       <div class="nama-kota">Surabaya • Jawa Timur</div>
     </div>
-    <div class="titik" style="top: 56%; left: 34%;">
+    <div class="titik" style="top: 63%; left: 27%;">
       <div class="nama-kota">Denpasar • Bali</div>
     </div>
-    <div class="titik" style="top: 45%; left: 40%;">
+    <div class="titik" style="top: 48%; left: 30%;">
       <div class="nama-kota">Pontianak • Kalimantan Barat</div>
     </div>
-    <div class="titik" style="top: 50%; left: 45%;">
+    <div class="titik" style="top: 55%; left: 36%;">
       <div class="nama-kota">Banjarmasin • Kalimantan Selatan</div>
     </div>
-    <div class="titik" style="top: 55%; left: 55%;">
+    <div class="titik" style="top: 58%; left: 42%;">
       <div class="nama-kota">Makassar • Sulawesi Selatan</div>
     </div>
-    <div class="titik" style="top: 65%; left: 75%;">
+    <div class="titik" style="top: 45%; left: 40%;">
+      <div class="nama-kota">Palu • Sulawesi Tengah</div>
+    </div>
+    <div class="titik" style="top: 52%; left: 49%;">
+      <div class="nama-kota">Ambon • Maluku</div>
+    </div>
+    <div class="titik" style="top: 42%; left: 58%;">
       <div class="nama-kota">Jayapura • Papua</div>
     </div>
   </div>
