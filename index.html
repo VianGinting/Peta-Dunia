@@ -4,44 +4,128 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peta Seluruh Dunia</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: Arial, sans-serif; }
-    .header {
-      background: linear-gradient(135deg, #2c3e50, #3498db);
-      color: white;
-      padding: 18px;
-      text-align: center;
-      font-size: 20px;
-      font-weight: bold;
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
     }
-    #peta { height: calc(100vh - 60px); }
+    h1 {
+      color: #f0f9ff;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 24px;
+    }
+    .peta-container {
+      position: relative;
+      max-width: 1000px;
+      width: 100%;
+      border: 4px solid #38bdf8;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
+      background: #1e293b;
+    }
+    .peta-latar {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .titik {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #f87171;
+      border-radius: 50%;
+      border: 3px solid white;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: all 0.25s ease;
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.6);
+      z-index: 10;
+    }
+    .titik:hover {
+      transform: translate(-50%, -50%) scale(1.4);
+      background: #fef2f2;
+      box-shadow: 0 0 18px rgba(248, 113, 113, 0.9);
+    }
+    .tooltip {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.92);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      white-space: nowrap;
+      pointer-events: none;
+      display: none;
+      transform: translate(-50%, -130%);
+      border: 1px solid #38bdf8;
+    }
+    .info-bawah {
+      margin-top: 20px;
+      color: #94a3b8;
+      font-size: 14px;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <div class="header">🌍 Peta Seluruh Dunia</div>
-  <div id="peta"></div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <h1>🌍 Peta Seluruh Dunia</h1>
+
+  <div class="peta-container">
+    <!-- Gambar peta siap pakai -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Equirectangular-projection.jpg/1280px-Equirectangular-projection.jpg" alt="Peta Dunia" class="peta-latar">
+    
+    <!-- Titik-titik kota -->
+    <div class="titik" style="top: 44%; left: 77%;" data-kota="Jakarta">
+      <div class="tooltip">🇮🇩 Jakarta — Klik untuk bergabung!</div>
+    </div>
+    <div class="titik" style="top: 40%; left: 75%;" data-kota="Medan">
+      <div class="tooltip">🇮🇩 Medan — Klik untuk bergabung!</div>
+    </div>
+    <div class="titik" style="top: 36%; left: 28%;" data-kota="New York">
+      <div class="tooltip">🇺🇸 New York — Klik untuk bergabung!</div>
+    </div>
+    <div class="titik" style="top: 40%; left: 0%;" data-kota="London">
+      <div class="tooltip">🇬🇧 London — Klik untuk bergabung!</div>
+    </div>
+    <div class="titik" style="top: 36%; left: 139%;" data-kota="Tokyo">
+      <div class="tooltip">🇯🇵 Tokyo — Klik untuk bergabung!</div>
+    </div>
+    <div class="titik" style="top: 45%; left: 151%;" data-kota="Sydney">
+      <div class="tooltip">🇦🇺 Sydney — Klik untuk bergabung!</div>
+    </div>
+  </div>
+
+  <p class="info-bawah">👆 Klik titik kota untuk bergabung!</p>
+
   <script>
-    const peta = L.map('peta', { minZoom: 2, maxZoom: 12 }).setView([20, 0], 2);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(peta);
-
-    const kotaDunia = {
-      "New York": [40.7128, -74.0060],
-      "London": [51.5074, -0.1278],
-      "Tokyo": [35.6762, 139.6503],
-      "Sydney": [-33.8688, 151.2093],
-      "Jakarta": [-6.2088, 106.8456],
-      "Medan": [3.5952, 98.6722]
-    };
-
-    for (let nama in kotaDunia) {
-      L.marker(kotaDunia[nama]).addTo(peta).bindPopup(nama);
-    }
+    const semuaTitik = document.querySelectorAll('.titik');
+    
+    semuaTitik.forEach(titik => {
+      const tooltip = titik.querySelector('.tooltip');
+      
+      titik.addEventListener('mouseover', () => {
+        tooltip.style.display = 'block';
+      });
+      
+      titik.addEventListener('mouseout', () => {
+        tooltip.style.display = 'none';
+      });
+      
+      titik.addEventListener('click', () => {
+        const namaKota = titik.dataset.kota;
+        alert(`🎉 Kamu berhasil bergabung dengan ${namaKota}!`);
+      });
+    });
   </script>
+  
 </body>
 </html>
