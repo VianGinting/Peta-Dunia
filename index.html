@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Seluruh Dunia</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; }
+    .header {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: white;
+      padding: 18px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    #peta { height: calc(100vh - 60px); }
+  </style>
+</head>
+<body>
+  <div class="header">🌍 Peta Seluruh Dunia</div>
+  <div id="peta"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const peta = L.map('peta', { minZoom: 2, maxZoom: 12 }).setView([20, 0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(peta);
+
+    const kotaDunia = {
+      "New York": [40.7128, -74.0060],
+      "London": [51.5074, -0.1278],
+      "Tokyo": [35.6762, 139.6503],
+      "Sydney": [-33.8688, 151.2093],
+      "Jakarta": [-6.2088, 106.8456],
+      "Medan": [3.5952, 98.6722]
+    };
+
+    for (let nama in kotaDunia) {
+      L.marker(kotaDunia[nama]).addTo(peta).bindPopup(nama);
+    }
+  </script>
+</body>
+</html>
