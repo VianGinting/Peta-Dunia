@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Peta Seluruh Dunia</title>
+  <title>Peta Indonesia</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      background: #0f172a;
+      background: #f8f9fa;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -16,22 +16,21 @@
       padding: 20px;
     }
     h1 {
-      color: #f0f9ff;
+      color: #b71c1c;
       margin-bottom: 20px;
       text-align: center;
-      font-size: 24px;
+      font-size: 28px;
     }
-    .peta-container {
+    .peta-box {
       position: relative;
-      max-width: 1000px;
+      max-width: 900px;
       width: 100%;
-      border: 4px solid #38bdf8;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
-      background: #1e293b;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
-    .peta-latar {
+    .peta-gambar {
       width: 100%;
       height: auto;
       display: block;
@@ -40,89 +39,126 @@
       position: absolute;
       width: 14px;
       height: 14px;
-      background: #f87171;
-      border-radius: 50%;
+      background: #ff0000;
       border: 3px solid white;
+      border-radius: 50%;
       cursor: pointer;
       transform: translate(-50%, -50%);
-      transition: all 0.25s ease;
-      box-shadow: 0 0 12px rgba(248, 113, 113, 0.6);
-      z-index: 10;
+      box-shadow: 0 0 5px rgba(0,0,0,0.3);
+      transition: 0.2s;
     }
     .titik:hover {
-      transform: translate(-50%, -50%) scale(1.4);
-      background: #fef2f2;
-      box-shadow: 0 0 18px rgba(248, 113, 113, 0.9);
+      transform: translate(-50%, -50%) scale(1.3);
+      background: #ff6666;
     }
-    .tooltip {
+    .nama-kota {
       position: absolute;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(0,0,0,0.8);
       color: white;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 14px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
       white-space: nowrap;
       pointer-events: none;
       display: none;
-      transform: translate(-50%, -130%);
-      border: 1px solid #38bdf8;
+      transform: translate(-50%, -140%);
     }
-    .info-bawah {
+    .info {
       margin-top: 20px;
-      color: #94a3b8;
-      font-size: 14px;
       text-align: center;
+      color: #444;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
 
-  <h1>🌍 Peta Seluruh Dunia</h1>
+  <h1>🇮🇩 PETA INDONESIA</h1>
 
-  <div class="peta-container">
-    <!-- Gambar peta siap pakai -->
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Equirectangular-projection.jpg/1280px-Equirectangular-projection.jpg" alt="Peta Dunia" class="peta-latar">
-    
-    <!-- Titik-titik kota -->
-    <div class="titik" style="top: 44%; left: 77%;" data-kota="Jakarta">
-      <div class="tooltip">🇮🇩 Jakarta — Klik untuk bergabung!</div>
+  <div class="peta-box">
+    <img src="https://i.imgur.com/8XQ3Z9L.png" alt="Peta Indonesia" class="peta-gambar">
+
+    <!-- Sumatera -->
+    <div class="titik" style="top: 28%; left: 10%;">
+      <div class="nama-kota">Banda Aceh • Aceh</div>
     </div>
-    <div class="titik" style="top: 40%; left: 75%;" data-kota="Medan">
-      <div class="tooltip">🇮🇩 Medan — Klik untuk bergabung!</div>
+    <div class="titik" style="top: 34%; left: 13%;">
+      <div class="nama-kota">Medan • Sumatera Utara</div>
     </div>
-    <div class="titik" style="top: 36%; left: 28%;" data-kota="New York">
-      <div class="tooltip">🇺🇸 New York — Klik untuk bergabung!</div>
+    <div class="titik" style="top: 40%; left: 12%;">
+      <div class="nama-kota">Padang • Sumatera Barat</div>
     </div>
-    <div class="titik" style="top: 40%; left: 0%;" data-kota="London">
-      <div class="tooltip">🇬🇧 London — Klik untuk bergabung!</div>
+    <div class="titik" style="top: 52%; left: 13%;">
+      <div class="nama-kota">Bandar Lampung • Lampung</div>
     </div>
-    <div class="titik" style="top: 36%; left: 139%;" data-kota="Tokyo">
-      <div class="tooltip">🇯🇵 Tokyo — Klik untuk bergabung!</div>
+
+    <!-- Jawa -->
+    <div class="titik" style="top: 55%; left: 24%;">
+      <div class="nama-kota">Jakarta • DKI Jakarta</div>
     </div>
-    <div class="titik" style="top: 45%; left: 151%;" data-kota="Sydney">
-      <div class="tooltip">🇦🇺 Sydney — Klik untuk bergabung!</div>
+    <div class="titik" style="top: 58%; left: 25%;">
+      <div class="nama-kota">Bandung • Jawa Barat</div>
+    </div>
+    <div class="titik" style="top: 64%; left: 26%;">
+      <div class="nama-kota">Semarang • Jawa Tengah</div>
+    </div>
+    <div class="titik" style="top: 70%; left: 27%;">
+      <div class="nama-kota">Surabaya • Jawa Timur</div>
+    </div>
+
+    <!-- Bali & Nusa Tenggara -->
+    <div class="titik" style="top: 74%; left: 29%;">
+      <div class="nama-kota">Denpasar • Bali</div>
+    </div>
+    <div class="titik" style="top: 77%; left: 30%;">
+      <div class="nama-kota">Mataram • NTB</div>
+    </div>
+    <div class="titik" style="top: 82%; left: 32%;">
+      <div class="nama-kota">Kupang • NTT</div>
+    </div>
+
+    <!-- Kalimantan -->
+    <div class="titik" style="top: 56%; left: 33%;">
+      <div class="nama-kota">Pontianak • Kalimantan Barat</div>
+    </div>
+    <div class="titik" style="top: 60%; left: 38%;">
+      <div class="nama-kota">Banjarmasin • Kalimantan Selatan</div>
+    </div>
+
+    <!-- Sulawesi -->
+    <div class="titik" style="top: 62%; left: 44%;">
+      <div class="nama-kota">Makassar • Sulawesi Selatan</div>
+    </div>
+    <div class="titik" style="top: 56%; left: 43%;">
+      <div class="nama-kota">Palu • Sulawesi Tengah</div>
+    </div>
+
+    <!-- Maluku & Papua -->
+    <div class="titik" style="top: 65%; left: 52%;">
+      <div class="nama-kota">Ambon • Maluku</div>
+    </div>
+    <div class="titik" style="top: 60%; left: 55%;">
+      <div class="nama-kota">Jayapura • Papua</div>
     </div>
   </div>
 
-  <p class="info-bawah">👆 Klik titik kota untuk bergabung!</p>
+  <p class="info">👆 Sentuh atau arahkan kursor ke titik untuk melihat nama kota</p>
 
   <script>
     const semuaTitik = document.querySelectorAll('.titik');
-    
     semuaTitik.forEach(titik => {
-      const tooltip = titik.querySelector('.tooltip');
+      const nama = titik.querySelector('.nama-kota');
       
       titik.addEventListener('mouseover', () => {
-        tooltip.style.display = 'block';
+        nama.style.display = 'block';
       });
       
       titik.addEventListener('mouseout', () => {
-        tooltip.style.display = 'none';
+        nama.style.display = 'none';
       });
       
       titik.addEventListener('click', () => {
-        const namaKota = titik.dataset.kota;
-        alert(`🎉 Kamu berhasil bergabung dengan ${namaKota}!`);
+        alert(nama.textContent + ' — Klik untuk bergabung!');
       });
     });
   </script>
